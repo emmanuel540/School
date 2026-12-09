@@ -6,7 +6,7 @@ const Footer = () => {
         <section className="row bg-dark text-light p-4">
             <div className="col-md-4">
                 <h2 className='text-white'>About Us</h2>
-                <p>At AgroCart, we believe healthy living begins with fresh choices. We are passionate about bringing nature's goodness closer to you through a wide selection of fresh, delicious and nutritious fruits. Shop with us and enjoy freshness in every bite!</p>
+                <p>At SomaCart, we believe that every great learning journey begins with the right tools. We are an online shopping platform dedicated to providing students, parents, teachers and educational institutions with convenient access to quality school essentials at affordable prices.</p>
             </div>
             <div className="col-md-4">
                 <h2 className='text-white'>Contact Us</h2>

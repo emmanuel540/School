@@ -38,16 +38,16 @@ const Mpesapayment = ()=>{
                 <div className="col-md-6 p-4 card shadow">
                 <img src={imagepath + singleproduct.product_photo} alt=""  height={300}/>
                     <b>{singleproduct.product_name}</b>
-                    <p>{singleproduct.product_description}</p>
-                    <b className="text-warning">Ksh {singleproduct.product_cost}</b>
-                    <span className="badge w-100 bg-success text-light">{singleproduct.product_category}</span> <br />
+                    <p>{singleproduct.description}</p>
+                    <b className="text-danger">Ksh {singleproduct.price}</b>
+                    <span className="badge w-100 bg-dark text-light">{singleproduct.product_category}</span> <br />
                     {/* bind the states here  */}
                     <h1 className="text-warning">{loading}</h1>
                     <h1 className="text-success">{success}</h1>
                     <h1 className="text-danger">{error}</h1>
                     <form action="" onSubmit={handleSubmit}>
                     <input type="phone" required placeholder="Enter phone 254XXXXXXXXX" onChange={(e)=>setPhone(e.target.value)} className="form-control"/> <br />
-                    <button type="submit" className="btn btn-primary text-dark w-100">Make Payment</button>
+                    <button type="submit" className="btn btn-dark text-light w-100">Make Payment</button>
                     </form>
                 </div>
             </section>

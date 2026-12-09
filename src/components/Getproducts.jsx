@@ -45,7 +45,7 @@ const Getproducts = () =>{
     //keep only the products that match the search text
     const filteredProducts = products.filter((item) =>
     item.product_name. toLowerCase().includes(search.toLowerCase())&& 
-    (selectedCategory === "All" || item.product_category === selectedCategory)
+    (selectedCategory === "All" || item.category === selectedCategory)
     )
 
     //only the first visibleCount products of the filtered list
@@ -70,11 +70,11 @@ const Getproducts = () =>{
                 {/* category buttons  */}
                 <div className="row justify-content-center mb-4">
                     <div className="col-md-6 text-center">
-                        <button className={selectedCategory === "All" ? "btn btn-outline-dark m-1" : "btn btn-outline-primary m-1"} onClick={() => setSelectedCategory("All")}>
+                        <button className={selectedCategory === "All" ? "btn btn-outline-dark m-1" : "btn btn-outline-dark m-1"} onClick={() => setSelectedCategory("All")}>
                         All
                         </button>
                         {categories.map((cat) =>(
-                            <button key={cat} className={selectedCategory === cat ? "btn btn-outline-primary m-1" : "btn btn-outline-primary m-1" } onClick={() => setSelectedCategory(cat)}>
+                            <button key={cat} className={selectedCategory === cat ? "btn btn-outline-dark m-1" : "btn btn-outline-dark m-1" } onClick={() => setSelectedCategory(cat)}>
                             {cat}
                             </button>
                         ))}
@@ -87,9 +87,11 @@ const Getproducts = () =>{
                             <img src={imagepath + singleproduct.product_photo} alt=""  height={300}/>
                             <div className="card-body text-center">
                                 <h4>{singleproduct.product_name}</h4>
-                                <p>{singleproduct.description}</p>
+                                <b>{singleproduct.brand}</b><br />
                                 <span className="badge bg-dark">{singleproduct.category}</span><br />
-                                <b className="text-danger">Ksh {singleproduct.price}</b><br />
+                                <p>{singleproduct.description}</p>
+                                <b className="text-danger">Ksh {singleproduct.price}</b> <br />
+                                <b className="badge btn btn-light text-dark">In-stock {singleproduct.stock_quantity}</b> <br /><br />
                                 <button className="btn btn-dark w-100" onClick={() => navigate("/mpesapayment",{state:{singleproduct}})}>Purchase Now</button>
                             </div>
                         </div>
